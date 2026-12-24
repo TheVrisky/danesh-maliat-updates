@@ -56,6 +56,8 @@
     button:disabled { background: #9ca3af; cursor: not-allowed; }
     button.secondary { background: #6b7280; }
     button.secondary:hover { background: #4b5563; }
+    button.danger { background: #dc2626; }
+    button.danger:hover { background: #b91c1c; }
     .hint { font-size: 0.8rem; color: #6b7280; margin-top: 6px; }
     .status {
       margin-top: 12px;
@@ -70,6 +72,15 @@
     .current-url { direction: ltr; font-family: monospace; font-size: 0.82rem; color: #1d4ed8; word-break: break-all; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; }
     .row > * { flex: 1; min-width: 200px; }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #374151;
+    }
+    .checkbox-row input { width: auto; }
   </style>
 </head>
 <body>
@@ -81,12 +92,18 @@
 
     <div class="card">
       <h2>۱. توکن گیت‌هاب</h2>
-      <label for="token">Personal Access Token (فقط در حافظه مرورگر ذخیره می‌شود)</label>
-      <input type="password" id="token" placeholder="ghp_..." autocomplete="off">
+      <label for="token">Personal Access Token</label>
+      <input type="password" id="token" placeholder="github_pat_..." autocomplete="off">
+      <div class="checkbox-row">
+        <input type="checkbox" id="remember" checked>
+        <label for="remember" style="margin:0;">توکن را در این مرورگر ذخیره کن (Remember me)</label>
+      </div>
       <p class="hint">
         توکن را با دسترسی <b>Contents: Read and write</b> فقط روی همین مخزن بسازید.
-        توکن هیچ‌جا ذخیره نمی‌شود و با بستن تب از بین می‌رود.
+        اگر «ذخیره» فعال باشد، توکن در حافظه محلی مرورگر (<code>localStorage</code>) نگه داشته می‌شود
+        و دفعه بعد نیازی به وارد کردن مجدد نیست.
       </p>
+      <button class="danger" id="clearTokenBtn">پاک کردن توکن ذخیره‌شده</button>
     </div>
 
     <div class="card">
@@ -118,9 +135,14 @@
     const OWNER = 'TheVrisky';
     const REPO = 'danesh-maliat-updates';
     const PATH = 'news.json';
-    const BRANCH = 'main'; // اگر شاخه اصلی master است، این را تغییر دهید
+    const BRANCH = 'main'; // اگر شاخه اصلی master است، به 'master' تغییر دهید
+
+    const TOKEN_KEY = 'gh_pat_danesh_maliat';
+    const REMEMBER_KEY = 'gh_pat_remember';
 
     const tokenEl = document.getElementById('token');
+    const rememberEl = document.getElementById('remember');
+    const clearTokenBtn = document.getElementById('clearTokenBtn');
     const fileEl = document.getElementById('file');
     const editorEl = document.getElementById('editor');
     const validateBtn = document.getElementById('validateBtn');
@@ -136,14 +158,49 @@
       publishBtn.disabled = !enabled;
     }
 
-    // بارگذاری توکن از sessionStorage (اختیاری، برای راحتی در همان تب)
-    try {
-      const saved = sessionStorage.getItem('gh_token');
-      if (saved) tokenEl.value = saved;
-    } catch (e) {}
+    // بارگذاری توکن ذخیره‌شده در شروع
+    (function loadToken() {
+      try {
+        const remembered = localStorage.getItem(REMEMBER_KEY) === '1';
+        const saved = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY);
+        if (saved) tokenEl.value = saved;
+        rememberEl.checked = remembered || !localStorage.getItem(REMEMBER_KEY);
+      } catch (e) {}
+    })();
 
-    tokenEl.addEventListener('input', () => {
-      try { sessionStorage.setItem('gh_token', tokenEl.value); } catch (e) {}
+    // ذخیره توکن هنگام تایپ
+    function persistToken() {
+      const val = tokenEl.value.trim();
+      try {
+        if (!val) {
+          localStorage.removeItem(TOKEN_KEY);
+          sessionStorage.removeItem(TOKEN_KEY);
+          return;
+        }
+        if (rememberEl.checked) {
+          localStorage.setItem(TOKEN_KEY, val);
+          localStorage.setItem(REMEMBER_KEY, '1');
+          sessionStorage.removeItem(TOKEN_KEY);
+        } else {
+          sessionStorage.setItem(TOKEN_KEY, val);
+          localStorage.removeItem(TOKEN_KEY);
+          localStorage.setItem(REMEMBER_KEY, '0');
+        }
+      } catch (e) {}
+    }
+
+    tokenEl.addEventListener('input', persistToken);
+    rememberEl.addEventListener('change', persistToken);
+
+    clearTokenBtn.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(REMEMBER_KEY);
+        sessionStorage.removeItem(TOKEN_KEY);
+      } catch (e) {}
+      tokenEl.value = '';
+      rememberEl.checked = true;
+      showStatus('توکن ذخیره‌شده پاک شد.', 'info');
     });
 
     // انتخاب فایل و بارگذاری در ویرایشگر
@@ -167,7 +224,6 @@
       }
       try {
         const parsed = JSON.parse(text);
-        // اعتبارسنجی حداقلی ساختار خبر
         if (typeof parsed !== 'object' || parsed === null) throw new Error('ساختار باید یک آبجکت JSON باشد');
         if (!Array.isArray(parsed.items)) throw new Error('فیلد items باید آرایه باشد');
         if (typeof parsed.appId !== 'string') throw new Error('فیلد appId الزامی است');
@@ -185,11 +241,9 @@
     validateBtn.addEventListener('click', () => validateJSON(false));
 
     editorEl.addEventListener('input', () => {
-      // اعتبارسنجی خودکار خاموش برای جلوگیری از پیام‌های مکرر
       setPublishEnabled(false);
     });
 
-    // تبدیل UTF-8 به base64 برای GitHub API
     function utf8ToBase64(str) {
       const bytes = new TextEncoder().encode(str);
       let binary = '';
@@ -205,7 +259,7 @@
           'Accept': 'application/vnd.github+json'
         }
       });
-      if (res.status === 404) return null; // فایل هنوز وجود ندارد
+      if (res.status === 404) return null;
       if (!res.ok) {
         const t = await res.text();
         throw new Error('خطا در خواندن فایل فعلی: ' + res.status + ' ' + t);
