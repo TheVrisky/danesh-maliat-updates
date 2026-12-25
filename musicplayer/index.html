@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  /* فونت پیکسلی فارسی محلی — اگر نبود، Vazirmatn استفاده می‌شود */
   @font-face {
     font-family: 'PixelFa';
     src: url('./fonts/pixel-fa.woff2') format('woff2');
@@ -27,6 +26,8 @@
     --wine: #8b0000;
     --wine-bright: #c41e3a;
     --wine-dark: #4a0000;
+    --green: #10b981;
+    --green-dark: #065f46;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,7 +41,6 @@
     overflow-x: hidden;
   }
 
-  /* اسکن‌لاین پیکسلی */
   body::before {
     content: '';
     position: fixed;
@@ -228,6 +228,28 @@
     transform: none;
   }
 
+  .btn.green {
+    background: var(--green-dark);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .btn.green:hover {
+    background: var(--green);
+    color: #000;
+  }
+
+  .btn.red {
+    background: #7f1d1d;
+    border-color: #ef4444;
+    color: #fca5a5;
+  }
+
+  .btn.red:hover {
+    background: #ef4444;
+    color: #fff;
+  }
+
   .volume-wrap {
     display: flex;
     align-items: center;
@@ -314,9 +336,7 @@
     font-size: 13px;
   }
 
-  .track-item:hover {
-    background: var(--bg-alt);
-  }
+  .track-item:hover { background: var(--bg-alt); }
 
   .track-item.active {
     background: var(--wine-dark);
@@ -332,9 +352,7 @@
     direction: ltr;
   }
 
-  .track-item.active .track-num {
-    color: var(--wine-bright);
-  }
+  .track-item.active .track-num { color: var(--wine-bright); }
 
   .track-item .track-name {
     flex: 1;
@@ -388,10 +406,198 @@
     direction: ltr;
   }
 
+  /* Upload section */
+  .upload-panel {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    box-shadow: 6px 6px 0 rgba(16,185,129,0.25);
+    padding: 20px;
+  }
+
+  .upload-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .upload-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(16,185,129,0.1);
+    border: 2px solid var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .upload-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .upload-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .field-label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+    margin-top: 12px;
+  }
+
+  .text-input {
+    width: 100%;
+    background: var(--bg-alt);
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.08s;
+  }
+
+  .text-input:focus {
+    border-color: var(--wine-bright);
+  }
+
+  .text-input[dir="ltr"] {
+    text-align: left;
+    font-family: monospace;
+  }
+
+  .file-input {
+    width: 100%;
+    background: var(--bg-alt);
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .file-input::file-selector-button {
+    background: var(--wine);
+    border: 1px solid var(--wine-bright);
+    color: var(--text);
+    padding: 6px 12px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+  }
+
+  .file-input::file-selector-button:hover {
+    background: var(--wine-bright);
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+
+  .checkbox-row input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--wine-bright);
+    cursor: pointer;
+  }
+
+  .upload-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .upload-progress {
+    margin-top: 14px;
+    background: var(--bg-alt);
+    border: 2px solid var(--border);
+    padding: 12px;
+    display: none;
+  }
+
+  .upload-progress.show { display: block; }
+
+  .progress-track {
+    height: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .progress-track-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--wine), var(--wine-bright));
+    transition: width 0.2s;
+    width: 0;
+  }
+
+  .progress-text {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: 'Press Start 2P', monospace;
+    direction: ltr;
+    text-align: center;
+  }
+
+  .upload-log {
+    margin-top: 10px;
+    max-height: 140px;
+    overflow-y: auto;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 8px;
+    font-size: 10px;
+    font-family: monospace;
+    direction: ltr;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+
+  .upload-log .ok { color: var(--green); }
+  .upload-log .err { color: #ef4444; }
+  .upload-log .info { color: #60a5fa; }
+
+  .status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 2px solid var(--border);
+    font-size: 11px;
+    margin-top: 10px;
+  }
+
+  .status-badge.ok {
+    background: rgba(16,185,129,0.1);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .status-badge.err {
+    background: rgba(239,68,68,0.1);
+    border-color: #ef4444;
+    color: #fca5a5;
+  }
+
   @media (max-width: 600px) {
     .app { padding: 12px 8px; gap: 14px; }
     .header h1 { font-size: 10px; }
-    .player, .playlist { box-shadow: 4px 4px 0 rgba(139,0,0,0.35); }
+    .player, .playlist, .upload-panel { box-shadow: 4px 4px 0 rgba(139,0,0,0.35); }
     .btn { padding: 8px 10px; font-size: 9px; min-width: 36px; }
     .btn.primary { padding: 12px 14px; font-size: 12px; min-width: 48px; }
     .time { font-size: 8px; min-width: 34px; }
@@ -448,6 +654,45 @@
     </div>
   </section>
 
+  <!-- Upload panel -->
+  <section class="upload-panel">
+    <div class="upload-header">
+      <div class="upload-icon">⬆</div>
+      <div>
+        <div class="upload-title">آپلود موزیک به مخزن</div>
+        <div class="upload-sub">فایل‌ها در پوشه <code>music/</code> ذخیره می‌شوند</div>
+      </div>
+    </div>
+
+    <label class="field-label" for="uploadToken">توکن گیت‌هاب (فقط در این مرورگر ذخیره می‌شود)</label>
+    <input class="text-input" id="uploadToken" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_...">
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="uploadRemember" checked>
+      توکن را در این مرورگر ذخیره کن (Remember me)
+    </label>
+
+    <button class="btn red" id="clearUploadTokenBtn" style="margin-top:10px;">پاک کردن توکن ذخیره‌شده</button>
+
+    <label class="field-label" for="uploadFiles">فایل‌های صوتی (چندتایی قابل انتخاب)</label>
+    <input class="file-input" id="uploadFiles" type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.aac,.flac,.opus,.weba" multiple>
+
+    <div class="upload-actions">
+      <button class="btn green" id="uploadStartBtn" disabled>شروع آپلود</button>
+      <button class="btn red" id="uploadStopBtn" style="display:none;">توقف</button>
+    </div>
+
+    <div class="upload-progress" id="uploadProgress">
+      <div class="progress-track">
+        <div class="progress-track-fill" id="uploadProgressFill"></div>
+      </div>
+      <div class="progress-text" id="uploadProgressText">0 / 0</div>
+      <div class="upload-log" id="uploadLog"></div>
+    </div>
+
+    <div id="uploadStatus"></div>
+  </section>
+
   <div class="shortcuts">
     <span>Space</span> play/pause · <span>◀</span> prev · <span>▶</span> next · <span>▲▼</span> volume · <span>M</span> mute
   </div>
@@ -466,6 +711,9 @@
   const AUDIO_EXTS = ['.mp3', '.m4a', '.wav', '.ogg', '.aac', '.flac', '.opus', '.weba'];
   const STATE_KEY = 'musicplayer_state_v1';
   const CACHE_KEY = 'musicplayer_folder_cache_v1';
+  const TOKEN_KEY = 'gh_pat_danesh_maliat_music';
+  const REMEMBER_KEY = 'gh_pat_remember_music';
+  const MAX_UPLOAD_BYTES = 90 * 1024 * 1024;
 
   // DOM
   const audio = document.getElementById('audio');
@@ -487,6 +735,19 @@
   const canvas = document.getElementById('visualizer');
   const ctx = canvas.getContext('2d');
 
+  // Upload DOM
+  const uploadTokenEl = document.getElementById('uploadToken');
+  const uploadRememberEl = document.getElementById('uploadRemember');
+  const clearUploadTokenBtn = document.getElementById('clearUploadTokenBtn');
+  const uploadFilesEl = document.getElementById('uploadFiles');
+  const uploadStartBtn = document.getElementById('uploadStartBtn');
+  const uploadStopBtn = document.getElementById('uploadStopBtn');
+  const uploadProgressEl = document.getElementById('uploadProgress');
+  const uploadProgressFill = document.getElementById('uploadProgressFill');
+  const uploadProgressText = document.getElementById('uploadProgressText');
+  const uploadLogEl = document.getElementById('uploadLog');
+  const uploadStatusEl = document.getElementById('uploadStatus');
+
   // State
   let tracks = [];
   let currentIndex = -1;
@@ -498,6 +759,8 @@
   let sourceNode = null;
   let visualizerId = null;
   let audioGraphReady = false;
+  let uploadCancelled = false;
+  let uploadRunning = false;
 
   // ---------- Helpers ----------
   function formatTime(sec) {
@@ -513,6 +776,17 @@
 
   function titleFromFilename(name) {
     return name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+  }
+
+  function sanitizeFilename(name) {
+    let s = (name || '').trim().replace(/[\\/]+/g, '-');
+    const dot = s.lastIndexOf('.');
+    let base = dot > 0 ? s.slice(0, dot) : s;
+    let ext = dot > 0 ? s.slice(dot).toLowerCase() : '';
+    base = base.replace(/[^\w\-\.\u0600-\u06FF]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+    if (!base) base = 'track-' + Date.now();
+    if (!/^\.[a-z0-9]{1,8}$/.test(ext)) ext = '';
+    return base + ext;
   }
 
   function loadState() {
@@ -537,13 +811,59 @@
     } catch (e) {}
   }
 
+  // ---------- Token ----------
+  function loadUploadToken() {
+    try {
+      const saved = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY);
+      if (saved) uploadTokenEl.value = saved;
+      const remembered = localStorage.getItem(REMEMBER_KEY);
+      uploadRememberEl.checked = remembered === null ? true : remembered === '1';
+    } catch (e) {}
+  }
+
+  function persistUploadToken() {
+    const val = uploadTokenEl.value.trim();
+    try {
+      if (!val) {
+        localStorage.removeItem(TOKEN_KEY);
+        sessionStorage.removeItem(TOKEN_KEY);
+        return;
+      }
+      if (uploadRememberEl.checked) {
+        localStorage.setItem(TOKEN_KEY, val);
+        localStorage.setItem(REMEMBER_KEY, '1');
+        sessionStorage.removeItem(TOKEN_KEY);
+      } else {
+        sessionStorage.setItem(TOKEN_KEY, val);
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.setItem(REMEMBER_KEY, '0');
+      }
+    } catch (e) {}
+  }
+
+  uploadTokenEl.addEventListener('input', persistUploadToken);
+  uploadRememberEl.addEventListener('change', persistUploadToken);
+
+  clearUploadTokenBtn.addEventListener('click', () => {
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(REMEMBER_KEY);
+      sessionStorage.removeItem(TOKEN_KEY);
+    } catch (e) {}
+    uploadTokenEl.value = '';
+    uploadRememberEl.checked = true;
+    setUploadStatus('توکن ذخیره‌شده پاک شد.', 'ok');
+  });
+
+  loadUploadToken();
+
   // ---------- Load track list from GitHub folder ----------
   async function loadTracksFromFolder() {
     try {
       const apiUrl = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/music?ref=' + BRANCH;
       const res = await fetch(apiUrl, { cache: 'no-store' });
 
-      if (res.status === 404) return []; // پوشه هنوز ساخته نشده
+      if (res.status === 404) return [];
       if (!res.ok) throw new Error('API ' + res.status);
 
       const files = await res.json();
@@ -564,13 +884,11 @@
         artist: ''
       }));
     } catch (e) {
-      // fallback به کش قبلی
       try {
         const cached = localStorage.getItem(CACHE_KEY);
         if (cached) {
           const parsed = JSON.parse(cached);
           if (parsed && Array.isArray(parsed.files)) {
-            console.warn('API failed, using cache');
             return parsed.files.map(name => ({
               title: titleFromFilename(name),
               file: name,
@@ -773,14 +1091,12 @@
       const x = i * barWidth;
       const y = h - barHeight;
 
-      // gradient شرابی → روشن
       const r = Math.floor(74 + (196 - 74) * value);
       const g = Math.floor(0 + (30 - 0) * value);
       const b = Math.floor(0 + (58 - 0) * value);
       ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
       ctx.fillRect(x, y, actualBarWidth, barHeight);
 
-      // هایلایت پیکسلی بالا
       ctx.fillStyle = value > 0.75 ? '#f5f5f5' : 'rgb(' + Math.min(255, r + 40) + ',' + Math.min(255, g + 15) + ',' + Math.min(255, b + 15) + ')';
       ctx.fillRect(x, y, actualBarWidth, 2);
     }
@@ -808,6 +1124,197 @@
     canvas.height = Math.max(1, Math.floor(rect.height * dpr));
     ctx.imageSmoothingEnabled = false;
   }
+
+  // ---------- Upload helpers ----------
+  function setUploadStatus(msg, type) {
+    uploadStatusEl.innerHTML = '';
+    if (!msg) return;
+    const badge = document.createElement('div');
+    badge.className = 'status-badge ' + (type === 'ok' ? 'ok' : type === 'err' ? 'err' : '');
+    badge.textContent = msg;
+    uploadStatusEl.appendChild(badge);
+  }
+
+  function logUpload(msg, cls) {
+    const line = document.createElement('div');
+    if (cls) line.className = cls;
+    line.textContent = msg;
+    uploadLogEl.appendChild(line);
+    uploadLogEl.scrollTop = uploadLogEl.scrollHeight;
+  }
+
+  function arrayBufferToBase64(buffer) {
+    const bytes = new Uint8Array(buffer);
+    const chunk = 0x8000;
+    let binary = '';
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  async function getCurrentSha(token, path) {
+    const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodePath(path)}?ref=${BRANCH}`;
+    const res = await fetch(url, {
+      headers: {
+        'Authorization': 'Bearer ' + token,
+        'Accept': 'application/vnd.github+json'
+      }
+    });
+    if (res.status === 404) return null;
+    if (!res.ok) {
+      const t = await res.text();
+      throw new Error('GET ' + res.status + ': ' + t.slice(0, 200));
+    }
+    const data = await res.json();
+    return data.sha;
+  }
+
+  async function putFile(token, path, base64, message, sha) {
+    const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodePath(path)}`;
+    const body = { message, content: base64, branch: BRANCH };
+    if (sha) body.sha = sha;
+
+    const res = await fetch(url, {
+      method: 'PUT',
+      headers: {
+        'Authorization': 'Bearer ' + token,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(body)
+    });
+
+    if (!res.ok) {
+      const t = await res.text();
+      throw new Error('PUT ' + res.status + ': ' + t.slice(0, 200));
+    }
+    return res.json();
+  }
+
+  async function uploadOneWithRetry(token, file, maxRetries) {
+    const name = sanitizeFilename(file.name);
+    const path = 'music/' + name;
+    const sizeMB = (file.size / 1024 / 1024).toFixed(2);
+
+    let lastErr = null;
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      if (uploadCancelled) throw new Error('cancelled');
+      try {
+        logUpload(`[${attempt}/${maxRetries}] ${name} (${sizeMB}MB) ...`, 'info');
+        const buf = await file.arrayBuffer();
+        const b64 = arrayBufferToBase64(buf);
+        const sha = await getCurrentSha(token, path);
+        await putFile(token, path, b64, `آپلود موزیک: ${name}`, sha);
+        logUpload(`✓ ${name}`, 'ok');
+        return { name, ok: true };
+      } catch (err) {
+        lastErr = err;
+        logUpload(`✗ ${name} (تلاش ${attempt}): ${err.message}`, 'err');
+        if (attempt < maxRetries && !uploadCancelled) {
+          const wait = Math.min(30000, 2000 * attempt);
+          logUpload(`  صبر ${wait/1000}s و تلاش مجدد...`, 'info');
+          await new Promise(r => setTimeout(r, wait));
+        }
+      }
+    }
+    return { name, ok: false, error: lastErr ? lastErr.message : 'unknown' };
+  }
+
+  // ---------- Upload flow ----------
+  uploadFilesEl.addEventListener('change', () => {
+    const files = uploadFilesEl.files;
+    uploadStartBtn.disabled = !files || files.length === 0;
+    if (files && files.length > 0) {
+      const totalMB = Array.from(files).reduce((s, f) => s + f.size, 0) / 1024 / 1024;
+      setUploadStatus(`${files.length} فایل انتخاب شد — حجم کل: ${totalMB.toFixed(1)} MB`, 'ok');
+    } else {
+      setUploadStatus('', '');
+    }
+  });
+
+  uploadStopBtn.addEventListener('click', () => {
+    uploadCancelled = true;
+    setUploadStatus('در حال توقف...', 'ok');
+  });
+
+  uploadStartBtn.addEventListener('click', async () => {
+    if (uploadRunning) return;
+
+    const token = uploadTokenEl.value.trim();
+    if (!token) {
+      setUploadStatus('ابتدا توکن گیت‌هاب را وارد کن.', 'err');
+      return;
+    }
+
+    const files = Array.from(uploadFilesEl.files || []);
+    if (files.length === 0) {
+      setUploadStatus('هیچ فایلی انتخاب نشده.', 'err');
+      return;
+    }
+
+    const tooBig = files.filter(f => f.size > MAX_UPLOAD_BYTES);
+    if (tooBig.length > 0) {
+      setUploadStatus(`این فایل‌ها بیش از ${MAX_UPLOAD_BYTES/1024/1024}MB هستند: ` + tooBig.map(f => f.name).join(', '), 'err');
+      return;
+    }
+
+    uploadRunning = true;
+    uploadCancelled = false;
+    uploadStartBtn.disabled = true;
+    uploadStopBtn.style.display = 'inline-block';
+    uploadProgressEl.classList.add('show');
+    uploadLogEl.innerHTML = '';
+    uploadProgressFill.style.width = '0%';
+    uploadProgressText.textContent = `0 / ${files.length}`;
+    setUploadStatus('', '');
+
+    let ok = 0, fail = 0;
+    const failedNames = [];
+
+    for (let i = 0; i < files.length; i++) {
+      if (uploadCancelled) {
+        logUpload('--- متوقف شد توسط کاربر ---', 'err');
+        break;
+      }
+      const f = files[i];
+      uploadProgressText.textContent = `${i} / ${files.length} — ${f.name}`;
+      const res = await uploadOneWithRetry(token, f, 3);
+      if (res.ok) ok++;
+      else { fail++; failedNames.push(res.name); }
+      const pct = Math.round(((i + 1) / files.length) * 100);
+      uploadProgressFill.style.width = pct + '%';
+      uploadProgressText.textContent = `${i + 1} / ${files.length}`;
+    }
+
+    uploadRunning = false;
+    uploadStartBtn.disabled = false;
+    uploadStopBtn.style.display = 'none';
+
+    if (uploadCancelled) {
+      setUploadStatus(`متوقف شد — موفق: ${ok}، ناموفق: ${fail}`, 'err');
+    } else if (fail === 0) {
+      setUploadStatus(`همه ${ok} فایل با موفقیت آپلود شد ✅`, 'ok');
+    } else {
+      setUploadStatus(`موفق: ${ok} — ناموفق: ${fail} (${failedNames.slice(0,3).join(', ')}${failedNames.length>3?'...':''})`, 'err');
+    }
+
+    // Refresh playlist
+    if (ok > 0) {
+      logUpload('--- رفرش لیست پخش ---', 'info');
+      const prevIndex = currentIndex;
+      const prevFile = (currentIndex >= 0 && tracks[currentIndex]) ? tracks[currentIndex].file : null;
+      tracks = await loadTracksFromFolder();
+      playlistCountEl.textContent = tracks.length;
+      currentIndex = prevFile ? tracks.findIndex(t => t.file === prevFile) : -1;
+      if (currentIndex < 0) currentIndex = -1;
+      renderPlaylist();
+      updateActiveItem();
+      if (prevIndex >= 0 && currentIndex >= 0) {
+        // keep current index if possible
+      }
+    }
+  });
 
   // ---------- Event handlers ----------
   playBtn.addEventListener('click', togglePlay);
@@ -907,7 +1414,6 @@
     trackArtistEl.textContent = tracks[currentIndex] ? tracks[currentIndex].file : '';
   });
 
-  // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
     const tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
@@ -949,7 +1455,6 @@
   async function init() {
     resizeCanvas();
 
-    // Restore state
     const state = loadState();
     if (typeof state.volume === 'number') {
       audio.volume = state.volume;
@@ -973,14 +1478,12 @@
       repeatBtn.textContent = repeatMode === 'one' ? '🔂' : '🔁';
     }
 
-    // Load tracks
     tracks = await loadTracksFromFolder();
     playlistCountEl.textContent = tracks.length;
     renderPlaylist();
 
     if (tracks.length === 0) return;
 
-    // Restore last track
     if (state.lastTrackFile) {
       const idx = tracks.findIndex(t => t.file === state.lastTrackFile);
       if (idx >= 0) {
