@@ -3,139 +3,168 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>پنل ادمین — به‌روزرسانی اخبار دانش مالیات</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: Tahoma, "Segoe UI", sans-serif;
-      background: #f5f7fa;
-      color: #1f2937;
-      margin: 0;
-      padding: 24px;
-      line-height: 1.8;
-    }
-    .container { max-width: 900px; margin: 0 auto; }
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 2px solid #e5e7eb;
-    }
-    header h1 { font-size: 1.4rem; margin: 0 0 8px; }
-    header p { margin: 0; color: #6b7280; font-size: 0.85rem; }
-    .card {
-      background: #fff;
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,.08);
-    }
-    .card h2 { font-size: 1rem; margin: 0 0 12px; color: #111827; }
-    label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: #374151; }
-    input[type="password"], input[type="file"], textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-    textarea { direction: ltr; font-family: monospace; min-height: 240px; resize: vertical; }
-    button {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 18px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-    button:hover { background: #1d4ed8; }
-    button:disabled { background: #9ca3af; cursor: not-allowed; }
-    button.secondary { background: #6b7280; }
-    button.secondary:hover { background: #4b5563; }
-    button.danger { background: #dc2626; }
-    button.danger:hover { background: #b91c1c; }
-    .hint { font-size: 0.8rem; color: #6b7280; margin-top: 6px; }
-    .status {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      display: none;
-    }
-    .status.ok { display: block; background: #d1fae5; color: #047857; }
-    .status.err { display: block; background: #fee2e2; color: #b91c1c; }
-    .status.info { display: block; background: #dbeafe; color: #1d4ed8; }
-    .current-url { direction: ltr; font-family: monospace; font-size: 0.82rem; color: #1d4ed8; word-break: break-all; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .row > * { flex: 1; min-width: 200px; }
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: #374151;
-    }
-    .checkbox-row input { width: auto; }
-  </style>
+  <title>پنل ادمین — دانش مالیات</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tahoma', 'Segoe UI', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <h1>پنل ادمین — به‌روزرسانی اخبار دانش مالیات</h1>
-      <p>جایگزینی امن فایل <code>news.json</code> بدون تغییر آدرس آن</p>
+<body class="min-h-screen bg-slate-950 text-slate-100 font-sans">
+  <div class="max-w-5xl mx-auto p-4 sm:p-6 lg:p-8">
+
+    <!-- Header -->
+    <header class="text-center mb-8">
+      <div class="inline-flex items-center gap-3 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1 text-xs text-sky-300 mb-4">
+        <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        پنل مدیریت محتوای اپ دانش مالیات
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold bg-gradient-to-l from-sky-400 to-emerald-300 bg-clip-text text-transparent">
+        به‌روزرسانی اخبار و پادکست‌ها
+      </h1>
+      <p class="mt-2 text-sm text-slate-400">
+        جایگزینی امن <code class="text-sky-300">news.json</code> و آپلود فایل صوتی در <code class="text-sky-300">podcasts/</code>
+      </p>
     </header>
 
-    <div class="card">
-      <h2>۱. توکن گیت‌هاب</h2>
-      <label for="token">Personal Access Token</label>
-      <input type="password" id="token" placeholder="github_pat_..." autocomplete="off">
-      <div class="checkbox-row">
-        <input type="checkbox" id="remember" checked>
-        <label for="remember" style="margin:0;">توکن را در این مرورگر ذخیره کن (Remember me)</label>
-      </div>
-      <p class="hint">
-        توکن را با دسترسی <b>Contents: Read and write</b> فقط روی همین مخزن بسازید.
-        اگر «ذخیره» فعال باشد، توکن در حافظه محلی مرورگر (<code>localStorage</code>) نگه داشته می‌شود
-        و دفعه بعد نیازی به وارد کردن مجدد نیست.
-      </p>
-      <button class="danger" id="clearTokenBtn">پاک کردن توکن ذخیره‌شده</button>
-    </div>
-
-    <div class="card">
-      <h2>۲. انتخاب فایل <code>news.json</code> جدید</h2>
-      <div class="row">
+    <!-- Token -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 shadow-xl mb-6">
+      <div class="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <label for="file">فایل JSON جدید</label>
-          <input type="file" id="file" accept=".json,application/json">
+          <h2 class="text-lg font-bold text-white">۱. توکن گیت‌هاب</h2>
+          <p class="text-xs text-slate-400 mt-1">
+            توکن با دسترسی <b class="text-slate-200">Contents: Read and write</b> فقط روی مخزن
+            <code class="text-sky-300">danesh-maliat-updates</code>
+          </p>
         </div>
+        <button id="clearTokenBtn"
+          class="rounded-xl bg-rose-500/10 border border-rose-500/30 px-4 py-2 text-xs text-rose-300 hover:bg-rose-500/20 transition">
+          پاک کردن توکن ذخیره‌شده
+        </button>
       </div>
-      <p class="hint">پس از انتخاب فایل، محتوای آن در کادر زیر نمایش داده می‌شود و اعتبارسنجی می‌شود.</p>
-      <label for="editor" style="margin-top:12px;">محتوای فایل (قابل ویرایش دستی در صورت نیاز)</label>
-      <textarea id="editor" spellcheck="false" placeholder='{ "schemaVersion": 1, ... }'></textarea>
-      <div class="row">
-        <button class="secondary" id="validateBtn">اعتبارسنجی JSON</button>
-        <button id="publishBtn" disabled>جایگزینی news.json در گیت‌هاب</button>
-      </div>
-      <div class="status" id="status"></div>
+
+      <label for="token" class="block text-xs text-slate-400 mt-4 mb-2">Personal Access Token</label>
+      <input id="token" type="password" dir="ltr" autocomplete="off"
+        placeholder="github_pat_..."
+        class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-left text-sm text-slate-100 placeholder:text-slate-600 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20">
+
+      <label class="flex items-center gap-2 mt-3 text-sm text-slate-300 cursor-pointer">
+        <input id="remember" type="checkbox" checked class="h-4 w-4 accent-sky-500">
+        توکن را در این مرورگر ذخیره کن (Remember me)
+      </label>
+
+      <p class="text-xs text-slate-500 mt-2 leading-6">
+        توکن در <code>localStorage</code> همین مرورگر ذخیره می‌شود و دفعه بعد نیازی به وارد کردن مجدد نیست.
+        فقط روی کامپیوتر شخصی مدیر استفاده شود.
+      </p>
+    </section>
+
+    <!-- Main grid -->
+    <div class="grid gap-6 lg:grid-cols-2">
+
+      <!-- News -->
+      <section class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 shadow-xl">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-10 w-10 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-300 text-lg">📰</div>
+          <div>
+            <h2 class="text-lg font-bold text-white">۲. جایگزینی news.json</h2>
+            <p class="text-xs text-slate-400">فایل خبری جدید را انتخاب و منتشر کنید</p>
+          </div>
+        </div>
+
+        <label class="block text-xs text-slate-400 mb-2">فایل JSON جدید</label>
+        <input id="newsFile" type="file" accept=".json,application/json"
+          class="block w-full text-sm text-slate-300 file:mr-3 file:rounded-xl file:border-0 file:bg-sky-500/10 file:px-4 file:py-2 file:text-sm file:text-sky-300 hover:file:bg-sky-500/20">
+
+        <label for="newsEditor" class="block text-xs text-slate-400 mt-4 mb-2">محتوای فایل (قابل ویرایش)</label>
+        <textarea id="newsEditor" spellcheck="false" dir="ltr"
+          placeholder='{ "schemaVersion": 1, "items": [...] }'
+          class="w-full min-h-[240px] rounded-xl border border-slate-700 bg-slate-950 p-4 text-xs font-mono text-slate-100 placeholder:text-slate-600 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"></textarea>
+
+        <div class="flex gap-3 mt-4 flex-wrap">
+          <button id="newsValidateBtn"
+            class="rounded-xl bg-slate-800 border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 transition">
+            اعتبارسنجی JSON
+          </button>
+          <button id="newsPublishBtn" disabled
+            class="rounded-xl bg-sky-500 px-4 py-2 text-sm font-bold text-slate-950 hover:bg-sky-400 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            جایگزینی news.json در گیت‌هاب
+          </button>
+        </div>
+
+        <div id="newsStatus" class="hidden mt-3 rounded-xl px-4 py-3 text-sm"></div>
+      </section>
+
+      <!-- Podcast -->
+      <section class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 shadow-xl">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-300 text-lg">🎙️</div>
+          <div>
+            <h2 class="text-lg font-bold text-white">۳. آپلود پادکست</h2>
+            <p class="text-xs text-slate-400">فایل صوتی در پوشه <code>podcasts/</code> ذخیره می‌شود</p>
+          </div>
+        </div>
+
+        <label class="block text-xs text-slate-400 mb-2">فایل صوتی</label>
+        <input id="podcastFile" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac"
+          class="block w-full text-sm text-slate-300 file:mr-3 file:rounded-xl file:border-0 file:bg-emerald-500/10 file:px-4 file:py-2 file:text-sm file:text-emerald-300 hover:file:bg-emerald-500/20">
+
+        <label for="podcastName" class="block text-xs text-slate-400 mt-4 mb-2">نام فایل در مخزن</label>
+        <input id="podcastName" type="text" dir="ltr"
+          placeholder="episode-01.mp3"
+          class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-left text-sm text-slate-100 placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+
+        <audio id="podcastPreview" controls class="hidden w-full mt-4 rounded-xl"></audio>
+        <p id="podcastMeta" class="text-xs text-slate-500 mt-2"></p>
+
+        <button id="podcastPublishBtn" disabled
+          class="w-full mt-4 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          آپلود پادکست به podcasts/
+        </button>
+
+        <div id="podcastStatus" class="hidden mt-3 rounded-xl px-4 py-3 text-sm"></div>
+
+        <p class="text-xs text-slate-500 mt-3 leading-6">
+          فایل‌های بزرگ‌تر از حدود ۲۵MB ممکن است کند آپلود شوند. سقف این پنل ۹۰MB است.
+          پوشه <code>podcasts/</code> در اولین آپلود به‌صورت خودکار ساخته می‌شود.
+        </p>
+      </section>
     </div>
 
-    <div class="card">
-      <h2>آدرس نهایی فایل خبری (ثابت)</h2>
-      <p class="current-url">https://thevrisky.github.io/danesh-maliat-updates/news.json</p>
-      <p class="hint">این آدرس هرگز تغییر نمی‌کند؛ فقط محتوای فایل در مخزن به‌روزرسانی می‌شود.</p>
-    </div>
+    <!-- Fixed URLs -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 shadow-xl mt-6">
+      <h2 class="text-sm font-bold text-white mb-3">آدرس‌های ثابت</h2>
+      <div class="space-y-2 text-xs">
+        <p class="text-slate-400">فایل خبری:</p>
+        <p dir="ltr" class="font-mono text-sky-300 break-all bg-slate-950 rounded-xl p-3 border border-slate-800">
+          https://thevrisky.github.io/danesh-maliat-updates/news.json
+        </p>
+        <p class="text-slate-400 pt-2">پادکست‌ها:</p>
+        <p dir="ltr" class="font-mono text-emerald-300 break-all bg-slate-950 rounded-xl p-3 border border-slate-800">
+          https://thevrisky.github.io/danesh-maliat-updates/podcasts/&lt;filename&gt;
+        </p>
+      </div>
+    </section>
+
+    <p class="text-center text-xs text-slate-600 mt-8">
+      دانش مالیات — پنل ادمین استاتیک روی GitHub Pages
+    </p>
   </div>
 
   <script>
     const OWNER = 'TheVrisky';
     const REPO = 'danesh-maliat-updates';
-    const PATH = 'news.json';
     const BRANCH = 'main'; // اگر شاخه اصلی master است، به 'master' تغییر دهید
+    const NEWS_PATH = 'news.json';
+    const PODCAST_DIR = 'podcasts';
+    const MAX_PODCAST_BYTES = 90 * 1024 * 1024;
 
     const TOKEN_KEY = 'gh_pat_danesh_maliat';
     const REMEMBER_KEY = 'gh_pat_remember';
@@ -143,32 +172,44 @@
     const tokenEl = document.getElementById('token');
     const rememberEl = document.getElementById('remember');
     const clearTokenBtn = document.getElementById('clearTokenBtn');
-    const fileEl = document.getElementById('file');
-    const editorEl = document.getElementById('editor');
-    const validateBtn = document.getElementById('validateBtn');
-    const publishBtn = document.getElementById('publishBtn');
-    const statusEl = document.getElementById('status');
 
-    function showStatus(msg, type) {
-      statusEl.textContent = msg;
-      statusEl.className = 'status ' + type;
+    const newsFileEl = document.getElementById('newsFile');
+    const newsEditorEl = document.getElementById('newsEditor');
+    const newsValidateBtn = document.getElementById('newsValidateBtn');
+    const newsPublishBtn = document.getElementById('newsPublishBtn');
+    const newsStatusEl = document.getElementById('newsStatus');
+
+    const podcastFileEl = document.getElementById('podcastFile');
+    const podcastNameEl = document.getElementById('podcastName');
+    const podcastPreviewEl = document.getElementById('podcastPreview');
+    const podcastMetaEl = document.getElementById('podcastMeta');
+    const podcastPublishBtn = document.getElementById('podcastPublishBtn');
+    const podcastStatusEl = document.getElementById('podcastStatus');
+
+    let podcastObjectUrl = null;
+
+    const statusClasses = {
+      ok: 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30',
+      err: 'bg-rose-500/10 text-rose-300 border border-rose-500/30',
+      info: 'bg-sky-500/10 text-sky-300 border border-sky-500/30'
+    };
+
+    function setStatus(el, msg, type = 'info') {
+      el.textContent = msg;
+      el.className = 'mt-3 rounded-xl px-4 py-3 text-sm ' + (statusClasses[type] || statusClasses.info);
+      el.classList.remove('hidden');
     }
 
-    function setPublishEnabled(enabled) {
-      publishBtn.disabled = !enabled;
-    }
-
-    // بارگذاری توکن ذخیره‌شده در شروع
-    (function loadToken() {
+    // ---------- Token ----------
+    function loadToken() {
       try {
-        const remembered = localStorage.getItem(REMEMBER_KEY) === '1';
         const saved = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY);
         if (saved) tokenEl.value = saved;
-        rememberEl.checked = remembered || !localStorage.getItem(REMEMBER_KEY);
+        const remembered = localStorage.getItem(REMEMBER_KEY);
+        rememberEl.checked = remembered === null ? true : remembered === '1';
       } catch (e) {}
-    })();
+    }
 
-    // ذخیره توکن هنگام تایپ
     function persistToken() {
       const val = tokenEl.value.trim();
       try {
@@ -200,59 +241,52 @@
       } catch (e) {}
       tokenEl.value = '';
       rememberEl.checked = true;
-      showStatus('توکن ذخیره‌شده پاک شد.', 'info');
+      setStatus(newsStatusEl, 'توکن ذخیره‌شده پاک شد.', 'info');
     });
 
-    // انتخاب فایل و بارگذاری در ویرایشگر
-    fileEl.addEventListener('change', () => {
-      const f = fileEl.files[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        editorEl.value = reader.result;
-        validateJSON(true);
-      };
-      reader.readAsText(f, 'utf-8');
-    });
+    loadToken();
 
-    function validateJSON(silent) {
-      const text = editorEl.value.trim();
-      if (!text) {
-        if (!silent) showStatus('محتوایی وارد نشده است.', 'err');
-        setPublishEnabled(false);
-        return null;
-      }
-      try {
-        const parsed = JSON.parse(text);
-        if (typeof parsed !== 'object' || parsed === null) throw new Error('ساختار باید یک آبجکت JSON باشد');
-        if (!Array.isArray(parsed.items)) throw new Error('فیلد items باید آرایه باشد');
-        if (typeof parsed.appId !== 'string') throw new Error('فیلد appId الزامی است');
-        if (typeof parsed.feedVersion !== 'number') throw new Error('فیلد feedVersion باید عدد باشد');
-        if (!silent) showStatus('JSON معتبر است. تعداد خبرها: ' + parsed.items.length, 'ok');
-        setPublishEnabled(true);
-        return parsed;
-      } catch (err) {
-        if (!silent) showStatus('JSON نامعتبر است: ' + err.message, 'err');
-        setPublishEnabled(false);
-        return null;
-      }
+    // ---------- Helpers ----------
+    function encodePath(path) {
+      return path.split('/').map(encodeURIComponent).join('/');
     }
-
-    validateBtn.addEventListener('click', () => validateJSON(false));
-
-    editorEl.addEventListener('input', () => {
-      setPublishEnabled(false);
-    });
 
     function utf8ToBase64(str) {
       const bytes = new TextEncoder().encode(str);
       let binary = '';
-      bytes.forEach(b => binary += String.fromCharCode(b));
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
       return btoa(binary);
     }
 
-    async function getCurrentSha(token) {
-      const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}?ref=${BRANCH}`;
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      const chunk = 0x8000;
+      let binary = '';
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function sanitizeFilename(name) {
+      let s = (name || '').trim().replace(/[\\/]+/g, '-');
+      const dot = s.lastIndexOf('.');
+      let base = dot > 0 ? s.slice(0, dot) : s;
+      let ext = dot > 0 ? s.slice(dot).toLowerCase() : '';
+
+      base = base
+        .replace(/[^\w\-]+/g, '-')
+        .replace(/_/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+
+      if (!base) base = 'podcast-' + Date.now();
+      if (!/^\.[a-z0-9]{1,8}$/.test(ext)) ext = '';
+      return base + ext;
+    }
+
+    async function getCurrentSha(token, path) {
+      const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodePath(path)}?ref=${BRANCH}`;
       const res = await fetch(url, {
         headers: {
           'Authorization': 'Bearer ' + token,
@@ -268,56 +302,191 @@
       return data.sha;
     }
 
-    async function publish() {
-      const token = tokenEl.value.trim();
-      if (!token) {
-        showStatus('ابتدا توکن گیت‌هاب را وارد کنید.', 'err');
-        return;
-      }
-      const parsed = validateJSON(true);
-      if (!parsed) {
-        showStatus('JSON نامعتبر است؛ انتشار انجام نشد.', 'err');
-        return;
-      }
+    async function putFile(token, path, base64, message, sha) {
+      const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${encodePath(path)}`;
+      const body = { message, content: base64, branch: BRANCH };
+      if (sha) body.sha = sha;
 
-      publishBtn.disabled = true;
-      showStatus('در حال ارسال به گیت‌هاب...', 'info');
+      const res = await fetch(url, {
+        method: 'PUT',
+        headers: {
+          'Authorization': 'Bearer ' + token,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
 
+      if (!res.ok) {
+        const t = await res.text();
+        throw new Error('خطا در انتشار: ' + res.status + ' ' + t);
+      }
+      return res.json();
+    }
+
+    // ---------- News ----------
+    newsFileEl.addEventListener('change', () => {
+      const f = newsFileEl.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        newsEditorEl.value = reader.result;
+        validateNews(true);
+      };
+      reader.readAsText(f, 'utf-8');
+    });
+
+    newsEditorEl.addEventListener('input', () => {
+      newsPublishBtn.disabled = true;
+    });
+
+    function validateNews(silent) {
+      const text = newsEditorEl.value.trim();
+      if (!text) {
+        if (!silent) setStatus(newsStatusEl, 'محتوایی وارد نشده است.', 'err');
+        newsPublishBtn.disabled = true;
+        return null;
+      }
       try {
-        const sha = await getCurrentSha(token);
-        const content = utf8ToBase64(editorEl.value);
+        const parsed = JSON.parse(text);
+        if (typeof parsed !== 'object' || parsed === null) throw new Error('ساختار باید آبجکت JSON باشد');
+        if (!Array.isArray(parsed.items)) throw new Error('فیلد items باید آرایه باشد');
+        if (typeof parsed.appId !== 'string') throw new Error('فیلد appId الزامی است');
+        if (typeof parsed.feedVersion !== 'number') throw new Error('فیلد feedVersion باید عدد باشد');
 
-        const body = {
-          message: 'به‌روزرسانی news.json از پنل ادمین',
-          content: content,
-          branch: BRANCH
-        };
-        if (sha) body.sha = sha;
-
-        const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
-        const res = await fetch(url, {
-          method: 'PUT',
-          headers: {
-            'Authorization': 'Bearer ' + token,
-            'Accept': 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(body)
-        });
-
-        if (!res.ok) {
-          const t = await res.text();
-          throw new Error('خطا در انتشار: ' + res.status + ' ' + t);
+        if (!silent) {
+          setStatus(newsStatusEl, 'JSON معتبر است. تعداد خبرها: ' + parsed.items.length, 'ok');
         }
-
-        showStatus('فایل news.json با موفقیت جایگزین شد. چند لحظه بعد GitHub Pages به‌روزرسانی می‌شود.', 'ok');
+        newsPublishBtn.disabled = false;
+        return parsed;
       } catch (err) {
-        showStatus(err.message, 'err');
-        publishBtn.disabled = false;
+        if (!silent) setStatus(newsStatusEl, 'JSON نامعتبر است: ' + err.message, 'err');
+        newsPublishBtn.disabled = true;
+        return null;
       }
     }
 
-    publishBtn.addEventListener('click', publish);
+    newsValidateBtn.addEventListener('click', () => validateNews(false));
+
+    newsPublishBtn.addEventListener('click', async () => {
+      const token = tokenEl.value.trim();
+      if (!token) {
+        setStatus(newsStatusEl, 'ابتدا توکن گیت‌هاب را وارد کنید.', 'err');
+        return;
+      }
+      const parsed = validateNews(true);
+      if (!parsed) {
+        setStatus(newsStatusEl, 'JSON نامعتبر است؛ انتشار انجام نشد.', 'err');
+        return;
+      }
+
+      newsPublishBtn.disabled = true;
+      setStatus(newsStatusEl, 'در حال ارسال news.json به گیت‌هاب...', 'info');
+
+      try {
+        const sha = await getCurrentSha(token, NEWS_PATH);
+        const content = utf8ToBase64(newsEditorEl.value);
+        await putFile(
+          token,
+          NEWS_PATH,
+          content,
+          'به‌روزرسانی news.json از پنل ادمین',
+          sha
+        );
+        setStatus(
+          newsStatusEl,
+          'فایل news.json با موفقیت جایگزین شد. چند لحظه بعد GitHub Pages به‌روزرسانی می‌شود.',
+          'ok'
+        );
+      } catch (err) {
+        setStatus(newsStatusEl, err.message, 'err');
+        newsPublishBtn.disabled = false;
+      }
+    });
+
+    // ---------- Podcast ----------
+    podcastFileEl.addEventListener('change', () => {
+      const f = podcastFileEl.files[0];
+      if (!f) {
+        podcastPublishBtn.disabled = true;
+        podcastMetaEl.textContent = '';
+        podcastPreviewEl.classList.add('hidden');
+        return;
+      }
+
+      podcastNameEl.value = sanitizeFilename(f.name);
+      const sizeMB = (f.size / 1024 / 1024).toFixed(2);
+      podcastMetaEl.textContent = `حجم: ${sizeMB} MB — نوع: ${f.type || 'نامشخص'}`;
+
+      if (podcastObjectUrl) URL.revokeObjectURL(podcastObjectUrl);
+      podcastObjectUrl = URL.createObjectURL(f);
+      podcastPreviewEl.src = podcastObjectUrl;
+      podcastPreviewEl.classList.remove('hidden');
+
+      podcastPublishBtn.disabled = false;
+    });
+
+    podcastPublishBtn.addEventListener('click', async () => {
+      const token = tokenEl.value.trim();
+      if (!token) {
+        setStatus(podcastStatusEl, 'ابتدا توکن گیت‌هاب را وارد کنید.', 'err');
+        return;
+      }
+
+      const file = podcastFileEl.files[0];
+      if (!file) {
+        setStatus(podcastStatusEl, 'ابتدا یک فایل صوتی انتخاب کنید.', 'err');
+        return;
+      }
+
+      if (file.size > MAX_PODCAST_BYTES) {
+        setStatus(
+          podcastStatusEl,
+          'حجم فایل بیشتر از حد مجاز این پنل (۹۰MB) است. برای فایل‌های بزرگ‌تر از Git LFS یا Releases استفاده کنید.',
+          'err'
+        );
+        return;
+      }
+
+      const rawName = podcastNameEl.value.trim() || file.name;
+      const fileName = sanitizeFilename(rawName);
+
+      if (!fileName || fileName.includes('/') || fileName.includes('\\') || fileName.startsWith('.')) {
+        setStatus(podcastStatusEl, 'نام فایل نامعتبر است.', 'err');
+        return;
+      }
+
+      podcastPublishBtn.disabled = true;
+      setStatus(podcastStatusEl, 'در حال خواندن و آماده‌سازی فایل صوتی...', 'info');
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const base64 = arrayBufferToBase64(arrayBuffer);
+        const path = `${PODCAST_DIR}/${fileName}`;
+        const sha = await getCurrentSha(token, path);
+
+        setStatus(podcastStatusEl, 'در حال آپلود فایل صوتی به گیت‌هاب...', 'info');
+
+        await putFile(
+          token,
+          path,
+          base64,
+          `آپلود پادکست: ${fileName}`,
+          sha
+        );
+
+        const url = `https://${OWNER.toLowerCase()}.github.io/${REPO}/${PODCAST_DIR}/${encodeURIComponent(fileName)}`;
+        setStatus(
+          podcastStatusEl,
+          `پادکست با موفقیت آپلود شد. آدرس نهایی: ${url}`,
+          'ok'
+        );
+      } catch (err) {
+        setStatus(podcastStatusEl, err.message, 'err');
+      } finally {
+        podcastPublishBtn.disabled = false;
+      }
+    });
   </script>
 </body>
 </html>
